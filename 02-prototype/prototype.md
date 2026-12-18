@@ -8,6 +8,8 @@
 
 Built with Claude Code from Juno's skill file ([`01-prompting/skill-file.md`](../01-prompting/skill-file.md), Task 2). All accounts, reps and Salesforce data in it are made up.
 
+Source: [`juno-la-gate.html`](juno-la-gate.html), the same build as the link above. Open it in a browser to run it locally.
+
 ## What it demonstrates
 
 **One flow: Juno screens a request for access to the Limited Availability (LA) release, and John, the PM, makes the call with one click.**
