@@ -129,13 +129,13 @@ Any capability not in the verb list above, and any action tiered `blocked`. Both
 
 ## Gaps the audit found
 
-_Audited against `02-prototype/prototype.md` and the source of the published prototype it links to ([Juno LA access gate](https://claude.ai/artifact/EWpuLVeLTmkq46sfDVM8H5)). The prototype's source code is not stored in this repository; see gap 1._
+_Audited against `02-prototype/prototype.md` and the source of the published prototype it links to ([Juno LA access gate](https://claude.ai/artifact/EWpuLVeLTmkq46sfDVM8H5)). The prototype's source code is now stored in this repository as `02-prototype/juno-la-gate.html` (gap 1, fixed)._
 
 **What already matches the spec:** each rule shows its value, source and result. Missing or stale health counts as Unknown and is never treated as Pass. The approve click re-checks the count, so it can't go past 50. Approvals and declines happen only when John clicks. Replies stay in the simulated `#la-access-requests` channel and tag only the rep or John. Juno never messages customers and never changes access itself.
 
 | # | Spec element | What the build does today | One change |
 |---|---|---|---|
-| 1 | Audit trail (the prototype itself) | The prototype source lives only in the published artifact. This repository holds the link, not the build. | **Prototype:** commit the prototype's `index.html` to `02-prototype/`, so the build being audited is versioned beside this PRD. |
+| 1 | Audit trail (the prototype itself) | **Fixed.** The prototype source is in [`02-prototype/juno-la-gate.html`](../02-prototype/juno-la-gate.html), the same version as the shared link, and `prototype.md` links to it. | Done: committed the prototype to `02-prototype/` (skhandelwal-debug/juno-pm#5). |
 | 2 | 01 Context · customer status ("only existing customers are approved, not prospects") | The mock Salesforce data has no customer or prospect field, and no rule checks for one. A prospect would pass all four rules. | **Prototype:** add a customer-status field to the mock accounts, plus a fifth check that escalates any account that isn't an existing customer. |
 | 3 | 01 Context · Sales Pipeline Snapshot flags, and 06 Verification · "Conflicts between Salesforce and the pipeline show as Unknown and get escalated" | The build has no pipeline data, so it never runs this conflict check. The PRD lists it as something the build does today. | **Harness:** move the pipeline conflict check from "what the build does today" to planned work, or **Prototype:** add mock pipeline flags (for example an at-risk renewal) and escalate when they contradict Salesforce health. |
 | 4 | 01 Context · export errors and usage volume | Not read anywhere in the build. | **Prototype:** add an export-errors or volume flag to the mock accounts, and escalate flagged accounts to John. |
